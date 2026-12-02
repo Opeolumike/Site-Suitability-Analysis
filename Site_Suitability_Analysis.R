@@ -149,7 +149,7 @@ values(marketDist) <- min_dist_markets
 healthcareDist <- rast(elevationRasterLowRes)
 values(healthcareDist) <- min_dist_hosp
 
-# Classify Distances (1 = Suitable, 0 = Too Far). Set Thresholds: Roads 500m, Schools/Markets 1000m, Hospitals 2000m
+# Classify Distances (1 = Suitable, 0 = Too Far). Set Thresholds: Roads 1000m, Schools 2000m, Markets 1200m, Healthcare 1200m
 scoreRoad       <- ifel(roadDist < 1000, 1, 0)       
 scoreSchool     <- ifel(schoolDist < 2000, 1, 0)   
 scoreMarket     <- ifel(marketDist < 1200, 1, 0)     

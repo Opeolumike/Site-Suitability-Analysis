@@ -1,18 +1,54 @@
-# Project Title: Site Suitability Analysis for Sustainable Housing Developments in Exeter, Devon
+# Site Suitability Analysis for Sustainable Housing Developments in Exeter, Devon
 
 For any housing development to be termed "sustainable", it must be environmentally fit (i.e., safe from flooding and terrain risks) and socially accessible (i.e., within proximity to existing infrastructural developments).
 
-This study focused on Exeter, a city in Devon, South-West England with a population of 130,700 in 2021 as at the 2021 Census. In 2021, Exeter was home to around 19.8 people per football pitch-sized (approximately 7,140sqm) piece of land, compared with 17.9 in 2011. This area was among the top 25% most densely populated English local authority areas at the last census (How life has changed in Exeter: Census 2021). 
+This study focused on Exeter, a city in Devon, South-West England with a population of 130,700 at the 2021 Census. In 2021, Exeter was home to around 19.8 people per football pitch-sized (approximately 7,140sqm) piece of land, compared with 17.9 in 2011. This area was among the top 25% most densely populated English local authority areas at the last census (How life has changed in Exeter: Census 2021). 
 
-Exeter is a perfect case study for the need to create balance between housing needs, social equity and environmental protection. It is well-known for complex topography that ranges from the low-lying and flood-prone valley of the River Exeter to the steep gradients of the northern hills such as Pennsylvania and Exwick
+Exeter is a perfect case study for the need to create balance between housing needs, social equity and environmental protection. It is well-known for complex topography that ranges from the low-lying and flood-prone valley of the River Exe to the steep gradients of the northern hills such as Pennsylvania and Exwick.
+
+It began as coursework for the Coding for Spatial Analysis module (GEOM181) of the MSc Geographical Information Science at the University of Exeter (December 2025), and was extended in March 2026 with walking distances along the street network and an interactive web app.
+
+## Method
+
+The model is a multi-criteria decision analysis using a simplified weighted linear combination:
+
+**Final score = (Roads + Schools + Markets + Healthcare) x (Flood x Slope)**
+
+- **Constraints:** land inside any Risk of Flooding from Rivers and Sea band (High, Medium, Low or Very Low), or steeper than 10 degrees, scores 0. A constraint of 0 makes the final score 0.
+- **Amenities:** each scores 1 when within its threshold and 0 when beyond it.
+
+| Amenity | OpenStreetMap features | Distance | Threshold |
+|---|---|---|---|
+| Roads | Roads, streets, footways, paths, cycleways, steps and tracks | Straight line | 1,000 m |
+| Schools | Schools | Walking distance along the street network | 2,000 m |
+| Markets | Supermarkets and convenience stores | Walking distance along the street network | 1,200 m |
+| Healthcare | Doctors, clinics, hospitals and pharmacies | Walking distance along the street network | 1,200 m |
+
+- Walking distances are computed with the dodgr R package on a pedestrian-weighted street network, from every 10 m cell to the nearest amenity.
+- The 1 m DTM was aggregated to 10 m for the distance calculations.
+- Unnamed OpenStreetMap features were removed, which leaves only real, named schools, shops and healthcare sites.
+
+## Key findings
+
+- About 42% of the study area is ruled out by the constraints: about 22% by flood risk along the River Exe and about 20% by slopes steeper than 10 degrees.
+- Of the land that passes both constraints, about 73% is within reach of all four amenities.
+- Access to amenities is therefore rarely what limits sustainable housing sites in Exeter. Flood risk and terrain are.
+- The median walking distance from a cell to the nearest school is about 700 m.
+
+## Limitations
+
+- Distance to roads is still a straight line, so it measures nearness to the network, not to a bus stop or a service.
+- Every amenity has the same weight, and each threshold is a single cut-off rather than a gradual score.
+- The flood constraint uses the Environment Agency's Risk of Flooding from Rivers and Sea. Surface water flooding is published as a separate dataset (Risk of Flooding from Surface Water) and is not included.
+- All four risk bands, including Very Low (less than a 0.1% chance each year), are treated as no-build. This is a cautious choice, as planning policy generally treats land below that level of river and sea flood risk as low probability.
 
 ## Files
 
 # Data
-- Exeter_DTM_1m.tif – LiDAR Composite Digital Terrain Model (DTM), 1 m resolution (2022)
-- rofrs_4band_Exeter.shp – Risk of Flooding from Rivers and Sea shapefile  
+- Exeter_DTM_1m.tif - LiDAR Composite Digital Terrain Model (DTM), 1 m resolution (2022)
+- rofrs_4band_Exeter.shp - Risk of Flooding from Rivers and Sea shapefile  
 	The two datasets were sourced from https://environment.data.gov.uk
-- Data of road network, supermarkets, hospitals, and schools were retrieved from the OpenStreetMap through the API using the osmdata R package 
+- Roads and paths, schools, supermarkets and convenience stores, and healthcare sites (doctors, clinics, hospitals and pharmacies) were retrieved from OpenStreetMap through the Overpass API with the osmdata R package 
 
 The remaining raster and vector files in the repository were produced from the analysis, and they provide the final data for the web app. 
 
@@ -26,12 +62,14 @@ Open the web app at https://site-suitability.michaelopeoluwa.com. It could take 
 ## How to Replicate the Analysis 
 - Start RStudio and set the project folder as your working directory.
 - Install the required packages by running this in the console:
-    ```r
-  install.packages(c("sf", "terra", "osmdata", "tmap", "tidyverse"))
-- Run the script without changing file paths.
+  ```r
+  install.packages(c("sf", "terra", "osmdata", "tmap", "tidyverse", "sfnetworks", "tidygraph", "dodgr", "maptiles"))
+  ```
+- Run `Site_Suitability_Analysis.R` without changing file paths.
+- To run the web app locally, also install `shiny`, `leaflet`, `raster`, `RColorBrewer` and `munsell`, then run `App.R`.
 
 ## Outputs
-The "Outputs" folder contains the maps produced from the analysis in RStudio
+The "Outputs" folder contains the maps produced from the analysis in RStudio.
 
 ## References
 Department for Environment, Food & Rural Affairs (2024) Survey Data Download (LiDAR) and Risk of Flooding from Rivers and Sea (RoFRS). Available at: https://environment.data.gov.uk/ (Accessed: 28 November 2025).
