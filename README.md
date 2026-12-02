@@ -10,12 +10,12 @@ It began as coursework for the Coding for Spatial Analysis module (GEOM181) of t
 
 ## Method
 
-The model is a multi-criteria decision analysis using a simplified weighted linear combination:
+The model was a multi-criteria decision analysis using a simplified weighted linear combination:
 
 **Final score = (Roads + Schools + Markets + Healthcare) x (Flood x Slope)**
 
-- **Constraints:** land inside any Risk of Flooding from Rivers and Sea band (High, Medium, Low or Very Low), or steeper than 10 degrees, scores 0. A constraint of 0 makes the final score 0.
-- **Amenities:** each scores 1 when within its threshold and 0 when beyond it.
+- **Constraints:** land inside any Risk of Flooding from Rivers and Sea band (High, Medium, Low or Very Low), or steeper than 10 degrees, scored 0. A constraint of 0 made the final score 0.
+- **Amenities:** each scored 1 when within its threshold and 0 when beyond it.
 
 | Amenity | OpenStreetMap features | Distance | Threshold |
 |---|---|---|---|
@@ -24,23 +24,23 @@ The model is a multi-criteria decision analysis using a simplified weighted line
 | Markets | Supermarkets and convenience stores | Walking distance along the street network | 1,200 m |
 | Healthcare | Doctors, clinics, hospitals and pharmacies | Walking distance along the street network | 1,200 m |
 
-- Walking distances are computed with the dodgr R package on a pedestrian-weighted street network, from every 10 m cell to the nearest amenity.
+- Walking distances were computed with the dodgr R package on a pedestrian-weighted street network, from every 10 m cell to the nearest amenity.
 - The 1 m DTM was aggregated to 10 m for the distance calculations.
-- Unnamed OpenStreetMap features were removed, which leaves only real, named schools, shops and healthcare sites.
+- Unnamed OpenStreetMap features were removed, which left only real, named schools, shops and healthcare sites.
 
 ## Key findings
 
-- About 42% of the study area is ruled out by the constraints: about 22% by flood risk along the River Exe and about 20% by slopes steeper than 10 degrees.
-- Of the land that passes both constraints, about 73% is within reach of all four amenities.
-- Access to amenities is therefore rarely what limits sustainable housing sites in Exeter. Flood risk and terrain are.
-- The median walking distance from a cell to the nearest school is about 700 m.
+- About 42% of the study area was ruled out by the constraints: about 22% by flood risk along the River Exe and about 20% by slopes steeper than 10 degrees.
+- Of the land that passes both constraints, about 73% was within reach of all four amenities.
+- In this model, flood risk and terrain ruled out far more land than distance to amenities did.
+- The median walking distance from a cell to the nearest school was about 700 m.
 
 ## Limitations
 
-- Distance to roads is still a straight line, so it measures nearness to the network, not to a bus stop or a service.
-- Every amenity has the same weight, and each threshold is a single cut-off rather than a gradual score.
-- The flood constraint uses the Environment Agency's Risk of Flooding from Rivers and Sea. Surface water flooding is published as a separate dataset (Risk of Flooding from Surface Water) and is not included.
-- All four risk bands, including Very Low (less than a 0.1% chance each year), are treated as no-build. This is a cautious choice, as planning policy generally treats land below that level of river and sea flood risk as low probability.
+- Distance to roads was still a straight line, so it measured nearness to the network, not to a bus stop or a service.
+- Every amenity had the same weight, and each threshold was a single cut-off rather than a gradual score.
+- The flood constraint uses the Environment Agency's Risk of Flooding from Rivers and Sea. Surface water flooding is published as a separate dataset (Risk of Flooding from Surface Water) and was not included.
+- All four risk bands, including Very Low (less than a 0.1% chance each year), were treated as no-build. This was a cautious choice, as planning policy generally treats land below that level of river and sea flood risk as low probability.
 
 ## Files
 
