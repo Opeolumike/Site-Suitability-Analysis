@@ -24,7 +24,7 @@ The model was a multi-criteria decision analysis using a simplified weighted lin
 | Markets | Supermarkets and convenience stores | Walking distance along the street network | 1,200 m |
 | Healthcare | Doctors, clinics, hospitals and pharmacies | Walking distance along the street network | 1,200 m |
 
-- Walking distances were computed with the dodgr R package on a pedestrian-weighted street network, from every 10 m cell to the nearest amenity.
+- Walking distances were computed with the dodgr R package on a pedestrian-weighted street network, from the centre of every 10 m by 10 m grid square in the study area to the nearest amenity.
 - The 1 m DTM was aggregated to 10 m for the distance calculations.
 - Unnamed OpenStreetMap features were removed, which left only real, named schools, shops and healthcare sites.
 
@@ -33,7 +33,7 @@ The model was a multi-criteria decision analysis using a simplified weighted lin
 - About 42% of the study area was ruled out by the constraints: about 22% by flood risk along the River Exe and about 20% by slopes steeper than 10 degrees.
 - Of the land that passes both constraints, about 73% was within reach of all four amenities.
 - In this model, flood risk and terrain ruled out far more land than distance to amenities did.
-- The median walking distance from a cell to the nearest school was about 700 m.
+- Across all the 10 m grid squares, the median walking distance to the nearest school was about 700 m.
 
 ## Limitations
 
