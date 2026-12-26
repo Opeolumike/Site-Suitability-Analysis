@@ -58,9 +58,9 @@ The remaining raster and vector files in the repository were produced from the a
 # Scripts
 - The "Site_Suitability_Analysis" is the R script used for data processing, analysis, and map generation.
 
-- The Four R scripts (App.R, Server_Function.R, Global.R, UI.R), also written in R, are the scripts for the web app.
+- Web_Map.R builds the interactive web map from those files and saves it as a static page in the docs folder, which GitHub Pages publishes.
 
-Open the web app at https://site-suitability.michaelopeoluwa.com. It could take some seconds to load.
+Open the web app at https://site-suitability.michaelopeoluwa.com.
 
 ## How to Replicate the Analysis 
 - Start RStudio and set the project folder as your working directory.
@@ -69,7 +69,7 @@ Open the web app at https://site-suitability.michaelopeoluwa.com. It could take 
   install.packages(c("sf", "terra", "osmdata", "tmap", "tidyverse", "sfnetworks", "tidygraph", "dodgr", "maptiles"))
   ```
 - Run `Site_Suitability_Analysis.R` without changing file paths.
-- To run the web app locally, also install `shiny`, `leaflet`, `raster`, `RColorBrewer` and `munsell`, then run `App.R`.
+- To rebuild the web map, also install `leaflet`, `raster`, `RColorBrewer` and `htmlwidgets`, then run `Web_Map.R`. Open `docs/index.html` in a browser to view it locally.
 
 ## Outputs
 The "Outputs" folder contains the maps produced from the analysis in RStudio.
