@@ -211,7 +211,7 @@ mapRoads <- tm_shape(exeter_basemap) +
   tm_compass(position = c("left", "top"), size = 2.0) +
   tm_scalebar(position = c("left", "bottom")) + 
   
-  tm_title("Public Transport System") +
+  tm_title("Road and Path Access") +
   custom_layout
 mapRoads
 tmap_save(mapRoads, "Exeter_Public_Transport.png", width=10, height=8)
@@ -247,7 +247,7 @@ mapMarkets <- tm_shape(exeter_basemap) + tm_rgb() +
   tm_compass(position = c("left", "top"), size = 2.0) +
   tm_scalebar(position = c("left", "bottom")) +
   
-  tm_title("Supermarkets") +
+  tm_title("Supermarkets and Convenience Stores") +
   custom_layout
 mapMarkets
 tmap_save(mapMarkets, "Exeter_Sustainability_Supermarkets.png", width=10, height=8)
@@ -265,31 +265,31 @@ mapHealthcare <- tm_shape(exeter_basemap) + tm_rgb() +
   tm_compass(position = c("left", "top"), size = 2.0) +
   tm_scalebar(position = c("left", "bottom")) +
   
-  tm_title("Primary Healthcare") +
+  tm_title("Healthcare (GPs, Clinics, Hospitals and Pharmacies)") +
   custom_layout
 mapHealthcare
 tmap_save(mapHealthcare, "Exeter_Sustainability_Healthcare.png", width=10, height=8)
 
-# Plot and save Flood Risk Analysis
+# Plot and save the combined constraints (flood risk or slope over 10 degrees)
 constraintsMap <- (floodSuitability * slopeSuitability)
 
 # Force to factor and rename to fix the legend
 constraintsMap_cat <- as.factor(constraintsMap)
-names(constraintsMap_cat) <- "Risk"
+names(constraintsMap_cat) <- "Constraint"
 
 mapConstraints <- tm_shape(exeter_basemap) + tm_rgb() +
   tm_shape(mask(constraintsMap_cat, elevationRasterLowRes)) +
   tm_raster(col.scale = tm_scale_categorical(
     values = c("#D95F02", "#FFFFFF00"), 
-    labels = c("Flood-Prone", "Safe")
+    labels = c("Flood risk or slope over 10°", "No constraint")
   ),
-  col.legend = tm_legend(title = "Flood Risk"), alpha = 0.6) + 
+  col.legend = tm_legend(title = "Constraints"), alpha = 0.6) + 
   
   custom_grid +
   tm_compass(position = c("left", "top"), size = 2.0) +
   tm_scalebar(position = c("left", "bottom")) +
   
-  tm_title("Flood Risk Analysis") +
+  tm_title("Constraints: Flood Risk or Slope") +
   custom_layout
 
 mapConstraints

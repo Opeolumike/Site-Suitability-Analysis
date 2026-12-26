@@ -6,9 +6,11 @@ This study focused on Exeter, a city in Devon, South-West England with a populat
 
 Exeter is a perfect case study for the need to create balance between housing needs, social equity and environmental protection. It is well-known for complex topography that ranges from the low-lying and flood-prone valley of the River Exe to the steep gradients of the northern hills such as Pennsylvania and Exwick.
 
-It began as coursework for the Coding for Spatial Analysis module (GEOM181) of the MSc Geographical Information Science at the University of Exeter (December 2025), and was extended in March 2026 with walking distances along the street network and an interactive web app.
+It was first built in December 2025 and extended in March 2026 with walking distances along the street network and an interactive web app.
 
 ## Method
+
+The study area is the extent of one 5 km by 5 km LiDAR tile (25 km²) covering central Exeter, from 290000 to 295000 E and 90000 to 95000 N on the British National Grid (EPSG:27700).
 
 The model was a multi-criteria decision analysis using a simplified weighted linear combination:
 
@@ -38,6 +40,7 @@ The model was a multi-criteria decision analysis using a simplified weighted lin
 ## Limitations
 
 - Distance to roads was still a straight line, so it measured nearness to the network, not to a bus stop or a service.
+- Every 10 m grid square was within 1,000 m of a road or path, so the road criterion was met everywhere and did not separate one location from another. In practice, the differences in score came from schools, markets and healthcare.
 - Every amenity had the same weight, and each threshold was a single cut-off rather than a gradual score.
 - The flood constraint uses the Environment Agency's Risk of Flooding from Rivers and Sea. Surface water flooding is published as a separate dataset (Risk of Flooding from Surface Water) and was not included.
 - All four risk bands, including Very Low (less than a 0.1% chance each year), were treated as no-build. This was a cautious choice, as planning policy generally treats land below that level of river and sea flood risk as low probability.
